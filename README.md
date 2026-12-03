@@ -24,6 +24,13 @@ Mini app de macOS para reducir el peso de las imágenes y convertirlas a **JPEG*
 - **Avanzado → WebP sin pérdida**, para capturas de pantalla y gráficos.
 - Convierte varias imágenes en paralelo, tantas como núcleos tenga el Mac.
 
+## Desde Finder
+
+Selecciona una o varias imágenes en Finder y haz clic derecho → **Servicios → Comprimir con Liviana**. Liviana se abre (si no estaba abierta) y las convierte con el formato y la calidad que usaste la última vez.
+
+- Conviene tener la app en **Aplicaciones** (`/Applications` o `~/Applications`), para que macOS la encuentre siempre en el mismo sitio.
+- Si no aparece en el menú, actívala en **Ajustes del Sistema → Teclado → Atajos de teclado → Servicios → Archivos y carpetas → Comprimir con Liviana**. Ahí también puedes asignarle un atajo de teclado.
+
 ## Requisitos
 
 - macOS 14 Sonoma o superior

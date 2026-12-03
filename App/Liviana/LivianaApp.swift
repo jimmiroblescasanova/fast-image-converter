@@ -22,6 +22,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
 
+    /// Se registra antes de terminar de arrancar, para atender también el servicio
+    /// que hace que macOS lance la app.
+    func applicationWillFinishLaunching(_ notification: Notification) {
+        NSApp.servicesProvider = ServiceProvider()
+    }
+
     #if DEBUG
     /// Solo en Debug, para la captura del README:
     /// `"Liviana" -captura /ruta/salida.png` guarda la ventana a los 30 s.
@@ -46,4 +52,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
     #endif
+}
+
+
+/// Servicio de macOS «Comprimir con Liviana» (Finder: clic derecho → Servicios).
+/// Lo declara `NSServices` en Info.plist; usa el mismo flujo que arrastrar y soltar.
+final class ServiceProvider: NSObject {
+    @objc func comprimirConLiviana(_ pboard: NSPasteboard, userData: String?, error: AutoreleasingUnsafeMutablePointer<NSString?>) {
+        let urls = pboard.readObjects(forClasses: [NSURL.self], options: [.urlReadingFileURLsOnly: true]) as? [URL] ?? []
+        guard !urls.isEmpty else {
+            error.pointee = "No se recibió ninguna imagen." as NSString
+            return
+        }
+        NSApp.activate(ignoringOtherApps: true)
+        NSApp.windows.first { $0.canBecomeMain }?.makeKeyAndOrderFront(nil)
+        MainActor.assumeIsolated { ConverterModel.shared.add(urls) }
+    }
 }
