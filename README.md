@@ -2,7 +2,9 @@
 
 Mini app de macOS para reducir el peso de las imágenes y convertirlas a **JPEG** o **WebP** con la mínima pérdida de calidad visible.
 
-> Estado: **Fase 0, prueba técnica.** Por ahora es una librería Swift (`ImageCompressor`) y una herramienta de terminal (`convertir`) para validar la compresión. La app con ventana y arrastrar y soltar llega en la Fase 1 y reutilizará esta misma librería.
+> Estado: **Fase 1, MVP.** App SwiftUI con arrastrar y soltar, más la librería Swift (`ImageCompressor`) y la herramienta de terminal (`convertir`) que la app reutiliza.
+
+![Fast Image Converter](docs/screenshot.png)
 
 ## Qué hace
 
@@ -14,12 +16,34 @@ Mini app de macOS para reducir el peso de las imágenes y convertirlas a **JPEG*
 - Guarda el resultado **junto al original** con el sufijo `-converted` (`foto.heic` → `foto-converted.webp`). Nunca sobrescribe nada.
 - Si el resultado pesa más que el original, lo descarta y avisa.
 
+## La app
+
+- Elige **WebP** o **JPEG** y la calidad. Al cambiar de formato, la calidad vuelve a su valor por defecto. La app recuerda el último formato y la última calidad.
+- Arrastra imágenes o carpetas a la ventana (las carpetas sin entrar en subcarpetas), usa **Elegir…** o suéltalas sobre el icono del Dock.
+- Cada archivo muestra su peso antes → después y el % ahorrado. Si el resultado pesaría más, se descarta. La lupa lo muestra en Finder.
+- **Avanzado → WebP sin pérdida**, para capturas de pantalla y gráficos.
+- Convierte varias imágenes en paralelo, tantas como núcleos tenga el Mac.
+
 ## Requisitos
 
 - macOS 14 Sonoma o superior
-- Xcode 15+ (o las Command Line Tools con Swift 5.9+)
+- Xcode 16+ para la app (el proyecto usa carpetas sincronizadas). Para la librería y `convertir` basta Swift 5.9+.
 
-## Probarlo
+## Compilar la app
+
+Con Xcode: abre `App/FastImageConverter.xcodeproj` y pulsa ▶︎ (Run).
+
+Desde la terminal:
+
+```bash
+xcodebuild -project App/FastImageConverter.xcodeproj -scheme FastImageConverter \
+  -configuration Release -derivedDataPath App/build build
+open "App/build/Build/Products/Release/Fast Image Converter.app"
+```
+
+La app se firma solo para este Mac («Sign to Run Locally»), sin cuenta de desarrollador ni notarización. No usa App Sandbox, porque guarda el resultado junto al original. Para tenerla a mano, cópiala a `~/Applications` o a `/Applications`.
+
+## La herramienta de terminal
 
 ```bash
 git clone https://github.com/jimmiroblescasanova/fast-image-converter.git
@@ -49,8 +73,8 @@ foto.heic → JPEG: 2,4 MB → 1,1 MB (−54 %) en 95 ms · foto-converted.jpg
 
 ## Hoja de ruta
 
-1. **Fase 0:** prueba técnica (este código).
-2. **Fase 1, MVP:** app SwiftUI con arrastrar y soltar, selector de formato y calidad, varias imágenes a la vez y lista de ahorro.
+1. **Fase 0:** prueba técnica: librería y `convertir`. ✓
+2. **Fase 1, MVP:** app SwiftUI con arrastrar y soltar, selector de formato y calidad, varias imágenes a la vez y lista de ahorro. ✓
 3. **Fase 2:** redimensionar, modo "peso objetivo", Acción rápida en Finder, vista previa antes/después.
 
 ## Licencia
