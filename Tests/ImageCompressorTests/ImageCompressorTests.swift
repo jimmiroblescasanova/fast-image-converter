@@ -17,17 +17,28 @@ final class ImageCompressorTests: XCTestCase {
         try? FileManager.default.removeItem(at: folder)
     }
 
-    /// Crea un PNG con degradados (difícil de comprimir) y, opcionalmente, transparencia.
+    /// Crea un PNG "tipo foto": degradados con ruido determinista, que PNG no comprime bien
+    /// (un degradado limpio lo comprime tan bien que WebP/JPEG pesarían más y se descartarían).
+    /// Opcionalmente, la mitad izquierda es semitransparente.
     func makePNG(name: String, width: Int = 800, height: Int = 600, alpha: Bool = false) throws -> URL {
         let space = CGColorSpace(name: CGColorSpace.sRGB)!
-        let ctx = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: 0,
+        let ctx = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: width * 4,
                             space: space, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+        let p = ctx.data!.bindMemory(to: UInt8.self, capacity: width * height * 4)
+        var seed: UInt32 = 42
+        func noise() -> Int { // LCG: mismo ruido en cada ejecución
+            seed = seed &* 1_664_525 &+ 1_013_904_223
+            return Int(seed >> 24) % 25 - 12
+        }
         for y in 0..<height {
-            for x in stride(from: 0, to: width, by: 4) {
-                let r = CGFloat(x) / CGFloat(width), g = CGFloat(y) / CGFloat(height)
-                let b = CGFloat((x * 7 + y * 13) % 255) / 255
-                ctx.setFillColor(CGColor(srgbRed: r, green: g, blue: b, alpha: alpha && x < width / 2 ? 0.5 : 1))
-                ctx.fill(CGRect(x: x, y: y, width: 4, height: 1))
+            for x in 0..<width {
+                let a = alpha && x < width / 2 ? 128 : 255
+                func premul(_ v: Int) -> UInt8 { UInt8(max(0, min(255, v)) * a / 255) }
+                let i = (y * width + x) * 4
+                p[i] = premul(x * 255 / width + noise())
+                p[i + 1] = premul(y * 255 / height + noise())
+                p[i + 2] = premul((x + y) * 255 / (width + height) + noise())
+                p[i + 3] = UInt8(a)
             }
         }
         let url = folder.appendingPathComponent(name)
