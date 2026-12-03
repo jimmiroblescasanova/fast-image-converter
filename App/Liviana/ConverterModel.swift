@@ -47,17 +47,20 @@ final class ConverterModel: ObservableObject {
     var hasFinished: Bool { items.contains { $0.isFinished } }
 
     /// Opciones actuales, leídas de las mismas preferencias que usa la interfaz.
-    func currentOptions() -> CompressionOptions {
+    /// - Parameter format: si se indica otro formato que el guardado, usa su calidad por defecto.
+    func currentOptions(format requested: OutputFormat? = nil) -> CompressionOptions {
         let defaults = UserDefaults.standard
-        let format = OutputFormat(rawValue: defaults.string(forKey: Prefs.format) ?? "") ?? .webp
+        let saved = OutputFormat(rawValue: defaults.string(forKey: Prefs.format) ?? "") ?? .webp
+        let format = requested ?? saved
+        guard format == saved else { return CompressionOptions(format: format) }
         let quality = defaults.object(forKey: Prefs.quality) as? Double
         let lossless = format == .webp && defaults.bool(forKey: Prefs.lossless)
         return CompressionOptions(format: format, quality: quality.map { Int($0.rounded()) }, lossless: lossless)
     }
 
     /// Añade archivos o carpetas (las carpetas, sin entrar en subcarpetas) y empieza a procesar.
-    func add(_ urls: [URL]) {
-        let options = currentOptions()
+    func add(_ urls: [URL], format: OutputFormat? = nil) {
+        let options = currentOptions(format: format)
         let images = urls.flatMap(Self.expand)
         items.append(contentsOf: images.map { ConversionItem(input: $0, options: options) })
         processQueue()
