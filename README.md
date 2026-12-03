@@ -1,4 +1,4 @@
-# Convertidor de imágenes
+# Fast Image Converter
 
 Mini app de macOS para reducir el peso de las imágenes y convertirlas a **JPEG** o **WebP** con la mínima pérdida de calidad visible.
 
@@ -22,8 +22,8 @@ Mini app de macOS para reducir el peso de las imágenes y convertirlas a **JPEG*
 ## Probarlo
 
 ```bash
-git clone https://github.com/jimmiroblescasanova/convertidor-imagenes.git
-cd convertidor-imagenes
+git clone https://github.com/jimmiroblescasanova/fast-image-converter.git
+cd fast-image-converter
 
 # Convierte a WebP y JPEG para comparar
 swift run -c release convertir ~/Desktop/foto.heic
