@@ -1,10 +1,10 @@
-# Fast Image Converter
+# Liviana
 
 Mini app de macOS para reducir el peso de las imágenes y convertirlas a **JPEG** o **WebP** con la mínima pérdida de calidad visible.
 
 > Estado: **Fase 1, MVP.** App SwiftUI con arrastrar y soltar, más la librería Swift (`ImageCompressor`) y la herramienta de terminal (`convertir`) que la app reutiliza.
 
-![Fast Image Converter](docs/screenshot.png)
+![Liviana](docs/screenshot.png)
 
 ## Qué hace
 
@@ -31,14 +31,14 @@ Mini app de macOS para reducir el peso de las imágenes y convertirlas a **JPEG*
 
 ## Compilar la app
 
-Con Xcode: abre `App/FastImageConverter.xcodeproj` y pulsa ▶︎ (Run).
+Con Xcode: abre `App/Liviana.xcodeproj` y pulsa ▶︎ (Run).
 
 Desde la terminal:
 
 ```bash
-xcodebuild -project App/FastImageConverter.xcodeproj -scheme FastImageConverter \
+xcodebuild -project App/Liviana.xcodeproj -scheme Liviana \
   -configuration Release -derivedDataPath App/build build
-open "App/build/Build/Products/Release/Fast Image Converter.app"
+open "App/build/Build/Products/Release/Liviana.app"
 ```
 
 La app se firma solo para este Mac («Sign to Run Locally»), sin cuenta de desarrollador ni notarización. No usa App Sandbox, porque guarda el resultado junto al original. Para tenerla a mano, cópiala a `~/Applications` o a `/Applications`.
@@ -46,8 +46,8 @@ La app se firma solo para este Mac («Sign to Run Locally»), sin cuenta de desa
 ## La herramienta de terminal
 
 ```bash
-git clone https://github.com/jimmiroblescasanova/fast-image-converter.git
-cd fast-image-converter
+git clone https://github.com/jimmiroblescasanova/liviana.git
+cd liviana
 
 # Convierte a WebP y JPEG para comparar
 swift run -c release convertir ~/Desktop/foto.heic

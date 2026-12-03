@@ -2,7 +2,7 @@
 import PackageDescription
 
 let package = Package(
-    name: "ConvertidorImagenes",
+    name: "Liviana",
     platforms: [.macOS(.v14)],
     products: [
         .library(name: "ImageCompressor", targets: ["ImageCompressor"]),
