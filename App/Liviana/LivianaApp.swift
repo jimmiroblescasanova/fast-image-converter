@@ -2,12 +2,12 @@ import AppKit
 import SwiftUI
 
 @main
-struct FastImageConverterApp: App {
+struct LivianaApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
 
     var body: some Scene {
         // `Window` (no `WindowGroup`): una sola ventana aunque se abran archivos desde el Dock.
-        Window("Fast Image Converter", id: "main") {
+        Window("Liviana", id: "main") {
             ContentView(model: .shared)
         }
         .defaultSize(width: 440, height: 440)
@@ -24,7 +24,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     #if DEBUG
     /// Solo en Debug, para la captura del README:
-    /// `"Fast Image Converter" -captura /ruta/salida.png` guarda la ventana a los 30 s.
+    /// `"Liviana" -captura /ruta/salida.png` guarda la ventana a los 30 s.
     func applicationDidFinishLaunching(_ notification: Notification) {
         guard let path = UserDefaults.standard.string(forKey: "captura") else { return }
         DispatchQueue.main.asyncAfter(deadline: .now() + 30) {

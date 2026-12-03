@@ -11,12 +11,12 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		F1C000000000000000000010 /* Fast Image Converter.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Fast Image Converter.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		F1C000000000000000000010 /* Liviana.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Liviana.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		F1C000000000000000000011 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		F1C000000000000000000020 /* FastImageConverter */ = {isa = PBXFileSystemSynchronizedRootGroup; path = FastImageConverter; sourceTree = "<group>"; };
+		F1C000000000000000000020 /* Liviana */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Liviana; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -34,7 +34,7 @@
 		F1C000000000000000000001 = {
 			isa = PBXGroup;
 			children = (
-				F1C000000000000000000020 /* FastImageConverter */,
+				F1C000000000000000000020 /* Liviana */,
 				F1C000000000000000000011 /* Info.plist */,
 				F1C000000000000000000002 /* Products */,
 			);
@@ -43,7 +43,7 @@
 		F1C000000000000000000002 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				F1C000000000000000000010 /* Fast Image Converter.app */,
+				F1C000000000000000000010 /* Liviana.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -51,9 +51,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		F1C000000000000000000040 /* FastImageConverter */ = {
+		F1C000000000000000000040 /* Liviana */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = F1C000000000000000000061 /* Build configuration list for PBXNativeTarget "FastImageConverter" */;
+			buildConfigurationList = F1C000000000000000000061 /* Build configuration list for PBXNativeTarget "Liviana" */;
 			buildPhases = (
 				F1C000000000000000000031 /* Sources */,
 				F1C000000000000000000030 /* Frameworks */,
@@ -64,14 +64,14 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				F1C000000000000000000020 /* FastImageConverter */,
+				F1C000000000000000000020 /* Liviana */,
 			);
-			name = FastImageConverter;
+			name = Liviana;
 			packageProductDependencies = (
 				F1C0000000000000000000B1 /* ImageCompressor */,
 			);
-			productName = FastImageConverter;
-			productReference = F1C000000000000000000010 /* Fast Image Converter.app */;
+			productName = Liviana;
+			productReference = F1C000000000000000000010 /* Liviana.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -89,7 +89,7 @@
 					};
 				};
 			};
-			buildConfigurationList = F1C000000000000000000060 /* Build configuration list for PBXProject "FastImageConverter" */;
+			buildConfigurationList = F1C000000000000000000060 /* Build configuration list for PBXProject "Liviana" */;
 			developmentRegion = es;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -106,7 +106,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				F1C000000000000000000040 /* FastImageConverter */,
+				F1C000000000000000000040 /* Liviana */,
 			);
 		};
 /* End PBXProject section */
@@ -180,7 +180,7 @@
 				ENABLE_HARDENED_RUNTIME = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "Fast Image Converter";
+				INFOPLIST_KEY_CFBundleDisplayName = "Liviana";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.graphics-design";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -188,8 +188,8 @@
 					"@executable_path/../Frameworks",
 				);
 				MARKETING_VERSION = 0.1;
-				PRODUCT_BUNDLE_IDENTIFIER = com.jimmirobles.FastImageConverter;
-				PRODUCT_NAME = "Fast Image Converter";
+				PRODUCT_BUNDLE_IDENTIFIER = com.jimmirobles.Liviana;
+				PRODUCT_NAME = "Liviana";
 				SWIFT_VERSION = 5.0;
 			};
 			name = Debug;
@@ -207,7 +207,7 @@
 				ENABLE_HARDENED_RUNTIME = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "Fast Image Converter";
+				INFOPLIST_KEY_CFBundleDisplayName = "Liviana";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.graphics-design";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -215,8 +215,8 @@
 					"@executable_path/../Frameworks",
 				);
 				MARKETING_VERSION = 0.1;
-				PRODUCT_BUNDLE_IDENTIFIER = com.jimmirobles.FastImageConverter;
-				PRODUCT_NAME = "Fast Image Converter";
+				PRODUCT_BUNDLE_IDENTIFIER = com.jimmirobles.Liviana;
+				PRODUCT_NAME = "Liviana";
 				SWIFT_VERSION = 5.0;
 			};
 			name = Release;
@@ -224,7 +224,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		F1C000000000000000000060 /* Build configuration list for PBXProject "FastImageConverter" */ = {
+		F1C000000000000000000060 /* Build configuration list for PBXProject "Liviana" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				F1C000000000000000000070 /* Debug */,
@@ -233,7 +233,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		F1C000000000000000000061 /* Build configuration list for PBXNativeTarget "FastImageConverter" */ = {
+		F1C000000000000000000061 /* Build configuration list for PBXNativeTarget "Liviana" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				F1C000000000000000000072 /* Debug */,
